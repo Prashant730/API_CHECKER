@@ -1,0 +1,122 @@
+{
+  "apiTests": [
+    {
+      "id": 1,
+      "timestamp": "2025-12-08T06:57:57.892Z",
+      "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent",
+      "method": "GET",
+      "status_code": 404,
+      "response_time": 636,
+      "is_success": 1,
+      "error_message": null,
+      "test_type": "status_check",
+      "metadata": "{\"rateLimit\":{\"detected\":false,\"limit\":null,\"remaining\":null,\"reset\":null,\"resetTime\":null},\"validation\":{\"isValid\":false,\"format\":\"unknown\",\"errors\":[\"Empty response body\"],\"parsed\":null}}"
+    },
+    {
+      "id": 2,
+      "timestamp": "2025-12-10T05:38:59.646Z",
+      "url": "https://reqres.in/api/users",
+      "method": "POST",
+      "status_code": 403,
+      "response_time": 1185,
+      "is_success": 1,
+      "error_message": null,
+      "test_type": "status_check",
+      "metadata": "{\"rateLimit\":{\"detected\":false,\"limit\":null,\"remaining\":null,\"reset\":null,\"resetTime\":null},\"validation\":{\"isValid\":true,\"format\":\"html\",\"errors\":[],\"parsed\":null}}"
+    },
+    {
+      "id": 3,
+      "timestamp": "2025-12-10T07:45:30.769Z",
+      "url": "https://httpstat.us/200",
+      "method": "OPTIONS",
+      "status_code": null,
+      "response_time": 1992,
+      "is_success": 0,
+      "error_message": "socket hang up",
+      "test_type": "status_check",
+      "metadata": "{\"rateLimit\":{\"detected\":false,\"limit\":null,\"remaining\":null,\"reset\":null,\"resetTime\":null},\"validation\":{\"isValid\":false,\"format\":\"unknown\",\"errors\":[\"Empty response body\"],\"parsed\":null}}"
+    },
+    {
+      "id": 4,
+      "timestamp": "2025-12-10T07:46:04.427Z",
+      "url": "https://httpstat.us/401",
+      "method": "GET",
+      "status_code": null,
+      "response_time": 1918,
+      "is_success": 0,
+      "error_message": "socket hang up",
+      "test_type": "status_check",
+      "metadata": "{\"rateLimit\":{\"detected\":false,\"limit\":null,\"remaining\":null,\"reset\":null,\"resetTime\":null},\"validation\":{\"isValid\":false,\"format\":\"unknown\",\"errors\":[\"Empty response body\"],\"parsed\":null}}"
+    },
+    {
+      "id": 5,
+      "timestamp": "2025-12-10T07:46:10.160Z",
+      "url": "https://httpstat.us/401",
+      "method": "GET",
+      "status_code": null,
+      "response_time": 2326,
+      "is_success": 0,
+      "error_message": "socket hang up",
+      "test_type": "status_check",
+      "metadata": "{\"rateLimit\":{\"detected\":false,\"limit\":null,\"remaining\":null,\"reset\":null,\"resetTime\":null},\"validation\":{\"isValid\":false,\"format\":\"unknown\",\"errors\":[\"Empty response body\"],\"parsed\":null}}"
+    },
+    {
+      "id": 6,
+      "timestamp": "2025-12-10T07:48:36.104Z",
+      "url": "https://reqres.in/api/users",
+      "method": "GET",
+      "status_code": 403,
+      "response_time": 1299,
+      "is_success": 1,
+      "error_message": null,
+      "test_type": "status_check",
+      "metadata": "{\"rateLimit\":{\"detected\":false,\"limit\":null,\"remaining\":null,\"reset\":null,\"resetTime\":null},\"validation\":{\"isValid\":true,\"format\":\"html\",\"errors\":[],\"parsed\":null}}"
+    },
+    {
+      "id": 7,
+      "timestamp": "2025-12-10T08:03:40.596Z",
+      "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent",
+      "method": "GET",
+      "status_code": 404,
+      "response_time": 796,
+      "is_success": 1,
+      "error_message": null,
+      "test_type": "status_check",
+      "metadata": "{\"rateLimit\":{\"detected\":false,\"limit\":null,\"remaining\":null,\"reset\":null,\"resetTime\":null},\"validation\":{\"isValid\":false,\"format\":\"unknown\",\"errors\":[\"Empty response body\"],\"parsed\":null}}"
+    }
+  ],
+  "loadTests": [
+    {
+      "id": 1,
+      "timestamp": "2025-12-10T05:52:49.312Z",
+      "url": "https://reqres.in/api/users",
+      "total_requests": 100,
+      "concurrency": 10,
+      "success_count": 100,
+      "failed_count": 0,
+      "avg_response_time": 1231,
+      "min_response_time": 412,
+      "max_response_time": 30009,
+      "requests_per_second": 2.46,
+      "error_rate": 0,
+      "stability_score": 80,
+      "metadata": "{}"
+    },
+    {
+      "id": 2,
+      "timestamp": "2025-12-10T08:11:24.459Z",
+      "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent",
+      "total_requests": 100,
+      "concurrency": 10,
+      "success_count": 100,
+      "failed_count": 0,
+      "avg_response_time": 447,
+      "min_response_time": 258,
+      "max_response_time": 1339,
+      "requests_per_second": 20.94,
+      "error_rate": 0,
+      "stability_score": 100,
+      "metadata": "{}"
+    }
+  ]
+}
