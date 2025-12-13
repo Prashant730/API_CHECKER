@@ -9,8 +9,18 @@ dotenv.config()
 const app = express()
 const PORT = process.env.PORT || 3001
 
+// CORS configuration for production
+const corsOptions = {
+  origin:
+    process.env.NODE_ENV === 'production'
+      ? [process.env.FRONTEND_URL, 'https://api-checker-frontend.onrender.com']
+      : '*',
+  credentials: true,
+  optionsSuccessStatus: 200,
+}
+
 // Middleware
-app.use(cors())
+app.use(cors(corsOptions))
 app.use(express.json())
 app.use(express.urlencoded({ extended: true }))
 
