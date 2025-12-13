@@ -17,7 +17,7 @@ services:
   - type: web
     name: api-checker-frontend
     env: static
-    buildCommand: cd frontend && npm install && npx vite build
+    buildCommand: cd frontend && npm install --production=false && npx vite build
     staticPublishPath: ./frontend/dist
     envVars:
       - key: NODE_ENV
