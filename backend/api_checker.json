@@ -83,6 +83,30 @@
       "error_message": null,
       "test_type": "status_check",
       "metadata": "{\"rateLimit\":{\"detected\":false,\"limit\":null,\"remaining\":null,\"reset\":null,\"resetTime\":null},\"validation\":{\"isValid\":false,\"format\":\"unknown\",\"errors\":[\"Empty response body\"],\"parsed\":null}}"
+    },
+    {
+      "id": 8,
+      "timestamp": "2026-06-25T10:12:11.236Z",
+      "url": " https://api.coindesk.com/v1/bpi/currentprice.json",
+      "method": "GET",
+      "status_code": null,
+      "response_time": 281,
+      "is_success": 0,
+      "error_message": "getaddrinfo ENOTFOUND api.coindesk.com",
+      "test_type": "status_check",
+      "metadata": "{\"rateLimit\":{\"detected\":false,\"limit\":null,\"remaining\":null,\"reset\":null,\"resetTime\":null},\"validation\":{\"isValid\":false,\"format\":\"unknown\",\"errors\":[\"Empty response body\"],\"parsed\":null}}"
+    },
+    {
+      "id": 9,
+      "timestamp": "2026-06-25T10:40:29.511Z",
+      "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent",
+      "method": "GET",
+      "status_code": 404,
+      "response_time": 747,
+      "is_success": 1,
+      "error_message": null,
+      "test_type": "status_check",
+      "metadata": "{\"rateLimit\":{\"detected\":false,\"limit\":null,\"remaining\":null,\"reset\":null,\"resetTime\":null},\"validation\":{\"isValid\":false,\"format\":\"unknown\",\"errors\":[\"Empty response body\"],\"parsed\":null}}"
     }
   ],
   "loadTests": [
@@ -114,6 +138,22 @@
       "min_response_time": 258,
       "max_response_time": 1339,
       "requests_per_second": 20.94,
+      "error_rate": 0,
+      "stability_score": 100,
+      "metadata": "{}"
+    },
+    {
+      "id": 3,
+      "timestamp": "2026-06-25T10:40:59.538Z",
+      "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent",
+      "total_requests": 100,
+      "concurrency": 100,
+      "success_count": 100,
+      "failed_count": 0,
+      "avg_response_time": 546,
+      "min_response_time": 333,
+      "max_response_time": 846,
+      "requests_per_second": 108.51,
       "error_rate": 0,
       "stability_score": 100,
       "metadata": "{}"

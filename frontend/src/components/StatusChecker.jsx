@@ -1,46 +1,105 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { checkApiStatus } from '../services/api';
+import { useCollections } from '../context/CollectionsContext';
+import ResponseViewer from './ResponseViewer';
+import CodeSnippet from './CodeSnippet';
+import toast from 'react-hot-toast';
 
-function StatusChecker() {
+function StatusChecker({ selectedEndpoint }) {
   const [url, setUrl] = useState('');
   const [method, setMethod] = useState('GET');
   const [apiKey, setApiKey] = useState('');
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState(null);
   const [error, setError] = useState(null);
+  const [showCodeSnippet, setShowCodeSnippet] = useState(false);
+  const { addToCollection } = useCollections();
+
+  useEffect(() => {
+    if (selectedEndpoint) {
+      setUrl(selectedEndpoint.url);
+      setMethod(selectedEndpoint.method || 'GET');
+      setApiKey(selectedEndpoint.apiKey || '');
+      toast.success('Endpoint loaded from collection!');
+    }
+  }, [selectedEndpoint]);
 
   const handleCheck = async () => {
     if (!url) {
-      setError('Please enter a URL');
+      toast.error('Please enter a URL');
       return;
     }
 
     setError(null);
     setLoading(true);
+    toast.loading('Checking API status...', { id: 'api-check' });
     try {
       const data = await checkApiStatus(url, method, {}, null, apiKey || null);
       setResult(data);
+      toast.success('API check completed!', { id: 'api-check' });
     } catch (err) {
       setError(err.message || 'An error occurred');
       setResult(null);
+      toast.error('Check failed: ' + err.message, { id: 'api-check' });
     } finally {
       setLoading(false);
     }
   };
 
+  const handleSaveToCollection = () => {
+    if (!url) {
+      toast.error('Please enter a URL first');
+      return;
+    }
+    addToCollection({ url, method, apiKey, name: url.split('/').pop() || 'Unnamed' });
+    toast.success('Saved to collections!');
+  };
+
   const handleKeyPress = (e) => {
-    if (e.key === 'Enter') {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      handleCheck();
+    } else if (e.ctrlKey && e.key === 'Enter') {
       handleCheck();
     }
   };
 
   return (
     <div className="card">
-      <h2>🔍 API Status Checker</h2>
+      <div className="dashboard-header">
+        <h2>🔍 API Status Checker</h2>
+        <div style={{ display: 'flex', gap: '10px' }}>
+          <button
+            className="btn btn-secondary"
+            onClick={handleSaveToCollection}
+            style={{ marginTop: 0, width: 'auto', padding: '8px 16px' }}
+            disabled={!url}
+          >
+            💾 Save
+          </button>
+          <button
+            className="btn btn-secondary"
+            onClick={() => setShowCodeSnippet(!showCodeSnippet)}
+            style={{ marginTop: 0, width: 'auto', padding: '8px 16px' }}
+            disabled={!url}
+          >
+            💻 Code
+          </button>
+        </div>
+      </div>
 
       <p className="input-hint" style={{ marginBottom: '16px', marginTop: 0 }}>
-        Enter a URL to test. Add an API Key if authentication is required.
+        Enter a URL to test. Add an API Key if authentication is required. Press Ctrl+Enter to run.
       </p>
+
+      {showCodeSnippet && url && (
+        <div style={{ marginBottom: '20px' }}>
+          <CodeSnippet
+            url={url}
+            method={method}
+            headers={apiKey ? { 'Authorization': `Bearer ${apiKey}` } : {}}
+          />
+        </div>
+      )}
 
       <div className="input-group">
         <label>API Endpoint URL</label>
@@ -158,13 +217,11 @@ function StatusChecker() {
 
           {result.responseBody && (
             <div className="result-box" style={{ marginTop: '15px' }}>
-              <h3 style={{ marginBottom: '10px' }}>📄 Response Preview</h3>
-              <div className="code-block">
-                <pre>{typeof result.responseBody === 'string'
-                  ? result.responseBody.substring(0, 500)
-                  : JSON.stringify(result.responseBody, null, 2).substring(0, 500)}
-                </pre>
-              </div>
+              <h3 style={{ marginBottom: '10px' }}>📄 Response Body</h3>
+              <ResponseViewer
+                response={result.responseBody}
+                contentType={result.headers['content-type'] || 'application/json'}
+              />
             </div>
           )}
 

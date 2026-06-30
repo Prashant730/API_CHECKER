@@ -1,7 +1,10 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { performLoadTest } from '../services/api';
+import { useCollections } from '../context/CollectionsContext';
+import toast from 'react-hot-toast';
+import { LineChart, Line, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend } from 'recharts';
 
-function LoadTester() {
+function LoadTester({ selectedEndpoint }) {
   const [url, setUrl] = useState('');
   const [totalRequests, setTotalRequests] = useState(100);
   const [concurrency, setConcurrency] = useState(10);
@@ -10,10 +13,19 @@ function LoadTester() {
   const [result, setResult] = useState(null);
   const [error, setError] = useState(null);
   const [progress, setProgress] = useState(0);
+  const { addToCollection } = useCollections();
+
+  useEffect(() => {
+    if (selectedEndpoint) {
+      setUrl(selectedEndpoint.url);
+      setApiKey(selectedEndpoint.apiKey || '');
+      toast.success('Endpoint loaded from collection!');
+    }
+  }, [selectedEndpoint]);
 
   const handleTest = async () => {
     if (!url) {
-      setError('Please enter a URL');
+      toast.error('Please enter a URL');
       return;
     }
 
@@ -21,6 +33,8 @@ function LoadTester() {
     setLoading(true);
     setProgress(0);
     setResult(null);
+
+    toast.loading('Running load test...', { id: 'load-test' });
 
     // Simulate progress
     const progressInterval = setInterval(() => {
@@ -32,19 +46,47 @@ function LoadTester() {
       setProgress(100);
       setTimeout(() => {
         setResult(data);
+        toast.success('Load test completed!', { id: 'load-test' });
       }, 300);
     } catch (err) {
       setError(err.message || 'An error occurred');
       setResult(null);
+      toast.error('Test failed: ' + err.message, { id: 'load-test' });
     } finally {
       clearInterval(progressInterval);
       setLoading(false);
     }
   };
 
+  const handleSaveToCollection = () => {
+    if (!url) {
+      toast.error('Please enter a URL first');
+      return;
+    }
+    addToCollection({ url, method: 'GET', apiKey, name: url.split('/').pop() || 'Unnamed' });
+    toast.success('Saved to collections!');
+  };
+
+  // Chart data
+  const chartData = result ? [
+    { name: 'Min', time: result.minResponseTime },
+    { name: 'Avg', time: result.avgResponseTime },
+    { name: 'Max', time: result.maxResponseTime }
+  ] : [];
+
   return (
     <div className="card">
-      <h2>⚡ Load Testing & Stress Testing</h2>
+      <div className="dashboard-header">
+        <h2>⚡ Load Testing & Stress Testing</h2>
+        <button
+          className="btn btn-secondary"
+          onClick={handleSaveToCollection}
+          style={{ marginTop: 0, width: 'auto', padding: '8px 16px' }}
+          disabled={!url}
+        >
+          💾 Save
+        </button>
+      </div>
 
       <p className="input-hint" style={{ marginBottom: '16px', marginTop: 0 }}>
         Enter a URL to test. Add an API Key if authentication is required.
@@ -168,6 +210,26 @@ function LoadTester() {
                 {result.stabilityScore}/100
               </div>
             </div>
+          </div>
+
+          {/* Response Time Chart */}
+          <div className="result-box" style={{ marginTop: '20px' }}>
+            <h3 style={{ marginBottom: '15px' }}>📊 Response Time Distribution</h3>
+            <ResponsiveContainer width="100%" height={250}>
+              <BarChart data={chartData}>
+                <CartesianGrid strokeDasharray="3 3" stroke="var(--border-light)" />
+                <XAxis dataKey="name" stroke="var(--text-muted)" />
+                <YAxis stroke="var(--text-muted)" />
+                <Tooltip
+                  contentStyle={{
+                    background: 'var(--bg-card)',
+                    border: '1px solid var(--border-light)',
+                    borderRadius: '8px'
+                  }}
+                />
+                <Bar dataKey="time" fill="#50207A" name="Response Time (ms)" />
+              </BarChart>
+            </ResponsiveContainer>
           </div>
 
           {result.insights && result.insights.length > 0 && (

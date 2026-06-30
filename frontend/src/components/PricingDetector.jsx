@@ -1,29 +1,51 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { detectPricing } from '../services/api';
+import { useCollections } from '../context/CollectionsContext';
+import toast from 'react-hot-toast';
 
-function PricingDetector() {
+function PricingDetector({ selectedEndpoint }) {
   const [url, setUrl] = useState('');
   const [apiKey, setApiKey] = useState('');
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState(null);
   const [error, setError] = useState(null);
+  const { addToCollection } = useCollections();
+
+  useEffect(() => {
+    if (selectedEndpoint) {
+      setUrl(selectedEndpoint.url);
+      setApiKey(selectedEndpoint.apiKey || '');
+      toast.success('Endpoint loaded from collection!');
+    }
+  }, [selectedEndpoint]);
 
   const handleDetect = async () => {
     if (!url) {
-      setError('Please enter a URL');
+      toast.error('Please enter a URL');
       return;
     }
     setError(null);
 
     setLoading(true);
+    toast.loading('Detecting pricing model...', { id: 'pricing-detect' });
     try {
       const data = await detectPricing(url, apiKey || null);
       setResult(data);
+      toast.success('Detection completed!', { id: 'pricing-detect' });
     } catch (error) {
-      alert('Error: ' + error.message);
+      toast.error('Detection failed: ' + error.message, { id: 'pricing-detect' });
     } finally {
       setLoading(false);
     }
+  };
+
+  const handleSaveToCollection = () => {
+    if (!url) {
+      toast.error('Please enter a URL first');
+      return;
+    }
+    addToCollection({ url, method: 'GET', apiKey, name: url.split('/').pop() || 'Unnamed' });
+    toast.success('Saved to collections!');
   };
 
   const getClassificationColor = (classification) => {
@@ -37,7 +59,17 @@ function PricingDetector() {
 
   return (
     <div className="card">
-      <h2>💰 Free vs Paid API Detection</h2>
+      <div className="dashboard-header">
+        <h2>💰 Free vs Paid API Detection</h2>
+        <button
+          className="btn btn-secondary"
+          onClick={handleSaveToCollection}
+          style={{ marginTop: 0, width: 'auto', padding: '8px 16px' }}
+          disabled={!url}
+        >
+          💾 Save
+        </button>
+      </div>
 
       <p className="input-hint" style={{ marginBottom: '16px', marginTop: 0 }}>
         Enter a URL to test. Add an API Key if authentication is required.

@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { batchTest } from '../services/api';
+import toast from 'react-hot-toast';
 
 function BatchTester() {
   const [endpoints, setEndpoints] = useState('');
@@ -12,17 +13,19 @@ function BatchTester() {
     const endpointList = endpoints.split('\n').filter(e => e.trim());
 
     if (endpointList.length === 0) {
-      setError('Please enter at least one endpoint');
+      toast.error('Please enter at least one endpoint');
       return;
     }
     setError(null);
 
     setLoading(true);
+    toast.loading(`Testing ${endpointList.length} endpoints...`, { id: 'batch-test' });
     try {
       const data = await batchTest(endpointList, apiKey || null);
       setResults(data.results);
+      toast.success('Batch test completed!', { id: 'batch-test' });
     } catch (error) {
-      alert('Error: ' + error.message);
+      toast.error('Test failed: ' + error.message, { id: 'batch-test' });
     } finally {
       setLoading(false);
     }
